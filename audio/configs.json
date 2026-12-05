@@ -432,5 +432,39 @@
    "uv pip install --python $PY cactus-compute==4.3.1 numpy soundfile",
    "CACTUS_TELEMETRY=0 $PY -c \"import numpy as np; from cactus.agent.whistle import Whistle; print(Whistle().transcribe(np.zeros(16000, dtype=np.float32), language='en'))\""
   ]
+ },
+ "zonos3-mini-24g": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "speech_server",
+  "hf_id": "Zyphra/ZONOS3-Mini",
+  "hf_revision": "2921b8821772b0bd10a04456863d21abf9d2f283",
+  "venv": "sglang-omni",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path Zyphra/ZONOS3-Mini --port 8000 --tts_engine.gpu_memory_fraction 0.45",
+  "base_url": "http://127.0.0.1:8000",
+  "health": "/health",
+  "request": {},
+  "stream_extra": {
+   "response_format": "pcm"
+  },
+  "engine": {
+   "id": "sglang-omni",
+   "name": "SGLang-Omni",
+   "url": "https://github.com/sgl-project/sglang-omni",
+   "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b"
+  },
+  "setup": [
+   "DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-13-0 >/dev/null",
+   "test -d $SRC/sglang-omni || git clone https://github.com/sgl-project/sglang-omni $SRC/sglang-omni; git -C $SRC/sglang-omni checkout -q ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
+   "cd $SRC/sglang-omni && uv pip install --python $PY -e .",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py Zyphra/ZONOS3-Mini 2921b8821772b0bd10a04456863d21abf9d2f283 --exclude 'web/*' 'gguf/*'"
+  ],
+  "server_env": {
+   "CUDA_HOME": "/usr/local/cuda-13.0",
+   "PATH": "/usr/local/cuda-13.0/bin:/opt/gmb/venvs/sglang-omni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  },
+  "note": "24 GB cards: the default tts_engine share (0.3 of device memory) leaves no KV headroom on 24 GiB; same weights and engine with the share raised to 0.45."
  }
 }

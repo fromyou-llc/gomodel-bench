@@ -31,6 +31,11 @@ row too: the publisher's `cactus-compute` package runs libcactus inside the benc
 `VmHWM` also counts Python and the in-memory test set. The package pins its own engine and weights revisions, and
 telemetry is switched off (`CACTUS_TELEMETRY=0`).
 
+On 24 GB cards (RTX 4090 / 3090), `zonos3-mini-24g` is ZONOS3-Mini with `--tts_engine.gpu_memory_fraction 0.45`: the default
+share of 0.3 leaves no KV-cache room on 24 GiB. drama-3-int4 (20.8 GB of int4 weights plus a 6 GiB preprocessing
+reserve) and minimax-music3 (about 26.4 GiB of GPU memory even with serial offload, per the SGLang-Omni cookbook)
+do not fit 24 GB.
+
 Peak memory in every workload is the highest whole-device `memory.used` sampled every 100 ms (`nvidia-smi -lms 100`)
 during the timed part, in GiB (2^30 bytes). Server engines (SGLang-Omni) reserve a KV-cache pool up front, so their
 figure is what the configuration takes, not the minimum the model needs. `model_load_s` is adapter load with the weights
