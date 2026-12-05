@@ -24,12 +24,27 @@ It is Python standard library only. Every engine, weights file and prompt is pin
 
 `llama-bench` configs (`mode: llama-bench`) run the publisher's own `llama-bench` settings instead (synthetic tokens, `-p 2048 -n 128 -r 5`), only to compare with a publisher's table.
 
+## Engine settings and why
+
+- llama.cpp server: `-ngl 999 -fa on -np 16 -c 32768 --fit off` (16 slots of 2048 tokens each, all layers on the GPU). `--fit off` matters: from b12xxx, llama.cpp's default `--fit on` quietly changes any argument you didn't set (context, batch, offload) so the model fits free memory, which makes runs on two machines differ for reasons that aren't in the command. With it off, a config that doesn't fit fails loudly instead. The one exception is `ripple-65b-preview` AD-IQ2_S, which runs at `-c 20480` because its KV cache at 32768 doesn't fit 32 GB (the config id says `ctx20480`).
+- vLLM: `--max-model-len 4096 --gpu-memory-utilization 0.90 --max-num-seqs 16`. `--max-num-seqs 16` matches the c16 workload and is needed for hybrid Mamba models (Qwen3.8), whose default of 256 sequences asks for more Mamba state blocks than fit. `qwen3.8-27b.vllm.official-fp8` uses `0.96` and still doesn't fit (see below).
+
+## What we found
+
+- **The host CPU matters for llama.cpp's server, not for the GPU.** Across our machines (same 575 W RTX 5090, same driver family), vLLM rows and pure-GPU `llama-bench` rows agreed within a few percent, but llama.cpp server rows differed by 5–18% at batch 1 and by up to 2.5× at concurrency 16. llama.cpp samples tokens and runs its slot loop on one host thread; a fast desktop CPU (Ryzen 9950X/7900) keeps up, a cgroup-throttled share of a server CPU doesn't. Each run folder keeps `nvidia-smi -q` (the GPU's maximum clocks); note your host CPU (`lscpu`) next to it and compare like with like.
+- **Qwen4-35B-A3B** keeps a ~20B-parameter n-gram embedding table that llama.cpp holds in host RAM (the BF16 GGUF is 112 GB); only ~22 GiB lands on the GPU at Q4_K_M. That makes it the most host-sensitive model here. There is no published 4-bit vLLM checkpoint for it, and the official FP8 (60 GB) doesn't fit 32 GB.
+- **Didn't fit or didn't run** (recorded, not retried):
+  - `qwen3.8-27b.vllm.official-fp8` (30.9 GB of weights): vLLM finds no memory left for the KV cache even at `--gpu-memory-utilization 0.96`.
+  - `nemotron-3.5-bolt-74b-a9b-24gb.vllm.*`: this vLLM build doesn't know the `nemotron_h_puzzle` model type.
+  - Qwen3.8-Flash-Next (smallest GGUF 66.4 GB), DeepSeek-V4.1-Flash-1017 (smallest GGUF 233 GB) and Ergo (smallest GGUF 368 GB) don't fit one 32 GB card in any published quant.
+- Quality isn't measured here: we didn't run one eval suite identically across engines, so the rows carry speed and memory only.
+
 ## Run one row
 
 On a rented single RTX 5090 (we used Vast.ai) with the image `vllm/vllm-openai:nightly-f8d35134050854e7f3fabae9d16a070d98132e05`, about 400 GB of disk:
 
 ```bash
-git clone https://github.com/fromyou-llc/gomodel-bench && cd gomodel-bench && git checkout <commit>
+git clone https://github.com/fromyou-llc/gomodel-bench && cd gomodel-bench && git checkout 262140c148e898a483822bcb5f730ce9f0ce52ef
 python3 llm/bench.py --list
 python3 llm/bench.py --config qwen3.8-27b.llamacpp.unsloth-ud-q4_k_m
 ```
