@@ -37,7 +37,7 @@ It is Python standard library only. Every engine, weights file and prompt is pin
   - `qwen3.8-27b.vllm.official-fp8` (30.9 GB of weights): vLLM finds no memory left for the KV cache even at `--gpu-memory-utilization 0.96`.
   - `nemotron-3.5-bolt-74b-a9b-24gb.vllm.*`: this vLLM build doesn't know the `nemotron_h_puzzle` model type.
   - Qwen3.8-Flash-Next (smallest GGUF 66.4 GB), DeepSeek-V4.1-Flash-1017 (smallest GGUF 233 GB) and Ergo (smallest GGUF 368 GB) don't fit one 32 GB card in any published quant.
-- Quality isn't measured here: we didn't run one eval suite identically across engines, so the rows carry speed and memory only.
+- Quality is measured separately by [`quality/`](quality/README.md): the same engines, weights and quants, one fixed public task suite (GSM8K-Platinum, IFEval, MMLU-Pro subsets) scored with lm-evaluation-harness through each server's chat API.
 
 ## 24 GB cards (RTX 4090, RTX 3090)
 

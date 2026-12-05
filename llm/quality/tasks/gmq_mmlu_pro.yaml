@@ -1,0 +1,24 @@
+# MMLU-Pro, zero-shot chain of thought (lm-eval's mmlu_pro prompt), 10 items per category (140).
+# Scored with MMLU-Pro's own answer extraction (see gmq_utils.mmlu_pro_extract).
+task: gmq_mmlu_pro
+dataset_path: TIGER-Lab/MMLU-Pro
+dataset_kwargs:
+  revision: b189ec765aa7ed75c8acfea42df31fdae71f97be
+test_split: test
+process_docs: !function gmq_utils.mmlu_pro_docs
+output_type: generate_until
+num_fewshot: 0
+doc_to_text: !function gmq_utils.mmlu_pro_prompt
+doc_to_target: answer
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 7168
+process_results: !function gmq_utils.mmlu_pro_process_results
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.1

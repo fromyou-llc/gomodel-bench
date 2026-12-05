@@ -1,0 +1,25 @@
+# GSM8K-Platinum, zero-shot chat, lm-eval's gsm8k_platinum_cot_llama instruction, fixed 150-item subset.
+# Scored numerically (gmq_utils.gsm8k_extract): '$27.00' equals 27.
+task: gmq_gsm8k_platinum
+dataset_path: madrylab/gsm8k-platinum
+dataset_name: main
+dataset_kwargs:
+  revision: e762492455a1cf7967de89f05b6bef72fc713b66
+test_split: test
+process_docs: !function gmq_utils.gsm8k_docs
+output_type: generate_until
+doc_to_text: "Given the following problem, reason and give a final answer to the problem.\nProblem: {{question}}\nYour response should end with \"The final answer is [answer]\" where [answer] is the response to the problem.\n"
+doc_to_target: "{{answer.split('####')[-1].strip()}}"
+num_fewshot: 0
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 7168
+process_results: !function gmq_utils.gsm8k_process_results
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.1

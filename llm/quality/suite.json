@@ -1,0 +1,77 @@
+{
+ "suite": "gomodel-llm-quality-v1",
+ "scorer": {
+  "name": "lm-evaluation-harness",
+  "pip": "lm-eval[api,ifeval]==0.4.13",
+  "lock": "llm/quality/requirements.lock",
+  "uv": "0.13.9"
+ },
+ "tasks": [
+  {
+   "task": "gmq_gsm8k_platinum",
+   "name": "GSM8K-Platinum",
+   "n": 150,
+   "metric": "exact_match,none",
+   "what": "grade-school math word problems (madrylab/gsm8k-platinum test, 150 fixed items), zero-shot chain of thought; the number after the last 'The final answer is' (else the last number in the answer), compared numerically with the reference"
+  },
+  {
+   "task": "gmq_ifeval",
+   "name": "IFEval",
+   "n": 150,
+   "metric": "prompt_level_strict_acc,none",
+   "what": "verifiable instruction following (google/IFEval, 150 fixed prompts); a prompt passes only if every instruction is followed (strict)"
+  },
+  {
+   "task": "gmq_mmlu_pro",
+   "name": "MMLU-Pro",
+   "n": 140,
+   "metric": "exact_match,none",
+   "what": "10-option multiple choice across 14 subjects (TIGER-Lab/MMLU-Pro test, 10 fixed items per subject), zero-shot chain of thought; MMLU-Pro's own answer extraction ('the answer is (X)', then 'Answer: X', then the last standalone letter) after removing markdown asterisks"
+  }
+ ],
+ "overall": "unweighted mean of the three task scores, in percent",
+ "generation": {
+  "endpoint": "/v1/chat/completions",
+  "messages": "one user message with the task prompt; no system prompt",
+  "chat_template": "the model's own, applied by the server",
+  "thinking": "each model's default as its own chat template sets it; no reasoning_effort is sent. llama.cpp passes enable_thinking=true to every template unless told otherwise, so for the models whose template defaults thinking off we send chat_template_kwargs {enable_thinking: false} (listed below) on both engines (a no-op on vLLM, where the template default already applies)",
+  "temperature": 0,
+  "max_tokens": 7168,
+  "extra_body": {
+   "repetition_penalty": 1,
+   "repeat_penalty": 1,
+   "presence_penalty": 0,
+   "frequency_penalty": 0
+  },
+  "context_per_sequence": 8192,
+  "answer": "message content; separately returned reasoning is not scored; text up to the last </think> is dropped; a response cut at max_tokens (finish_reason length) scores as an empty answer"
+ },
+ "server": {
+  "llama.cpp": "the speed config's engine_args (same -c, so the same KV memory) with -np set to floor(-c / 8192), so every slot holds at least 8192 tokens like vLLM's --max-model-len 8192; concurrency = -np",
+  "vllm": "the speed config's engine_args with --max-model-len 8192 instead of 4096 (same --gpu-memory-utilization and --max-num-seqs 16), plus a --reasoning-parser where the model's thinking would otherwise reach the answer: the one the model card gives (qwen3, nemotron_v3), or the one vLLM ships for the model (inkling, whose thinking markers are special tokens); concurrency 16"
+ },
+ "vllm_reasoning_parser": {
+  "Qwen/Qwen3.8-27B": "qwen3",
+  "Qwen/Qwen3.6-35B-A3B": "qwen3",
+  "openbmb/MiniCPM5-15B-A2.5B": "qwen3",
+  "ornith-ai/Ornith-1.5-35B-A3B": "qwen3",
+  "ornith-ai/Ornith-1.5-9B": "qwen3",
+  "Kwaipilot/KAT-Coder-V2.5-Dev": "qwen3",
+  "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": "nemotron_v3",
+  "thinkingmachines/Inkling-2-Mini": "inkling"
+ },
+ "chat_template_kwargs": {
+  "google/gemma-4-12B-it": {
+   "enable_thinking": false
+  },
+  "google/gemma-4-26B-A4B-it": {
+   "enable_thinking": false
+  },
+  "openbmb/MiniCPM-V-4.7-35B-A3B": {
+   "enable_thinking": false
+  },
+  "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16": {
+   "enable_thinking": false
+  }
+ }
+}

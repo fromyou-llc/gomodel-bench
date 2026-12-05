@@ -1,0 +1,33 @@
+# IFEval (google/IFEval), lm-eval's ifeval task and scorer, fixed 150-prompt subset, 7168-token answer budget.
+task: gmq_ifeval
+dataset_path: google/IFEval
+dataset_name: null
+dataset_kwargs:
+  revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+test_split: train
+process_docs: !function gmq_utils.ifeval_docs
+output_type: generate_until
+num_fewshot: 0
+doc_to_text: prompt
+doc_to_target: 0
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 7168
+process_results: !function gmq_utils.ifeval_process_results
+metric_list:
+  - metric: prompt_level_strict_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: inst_level_strict_acc
+    aggregation: !function gmq_utils.ifeval_agg_inst_level_acc
+    higher_is_better: true
+  - metric: prompt_level_loose_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: inst_level_loose_acc
+    aggregation: !function gmq_utils.ifeval_agg_inst_level_acc
+    higher_is_better: true
+metadata:
+  version: 1.0
