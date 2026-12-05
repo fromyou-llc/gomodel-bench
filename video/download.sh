@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gomodel-bench/video/download.sh <minimax|pika|ltx|kvsr|wan|gguf> — fetch pinned weights into the HF cache
+# gomodel-bench/video/download.sh <minimax|pika|ltx|kvsr|wan|gguf|wan-gguf> — fetch pinned weights into the HF cache
 # (or --local-dir for the split-file packs). LTX-2.5 is gated: accept its terms and export HF_TOKEN first.
 set -euo pipefail
 WHAT=${1:?minimax|pika|ltx|kvsr|gguf}
@@ -32,6 +32,13 @@ gguf)
   $HF download Comfy-Org/MiniMax-H3 --revision 4b53a35191437de05370da548e59aeabe2a5a09a \
     vae/minimax_h3_video_vae_fp16.safetensors vae/minimax_h3_audio_vae_fp32.safetensors \
     --local-dir "$MODELS/h3-gguf" >/dev/null ;;
+wan-gguf)  # community GGUF pack for stable-diffusion.cpp (files named in sd.cpp docs/models/wan.md)
+  $HF download QuantStack/Wan2.2-TI2V-5B-GGUF --revision 57437632ddd08bdcbd1508c866aa22e126ed51d2 \
+    Wan2.2-TI2V-5B-Q8_0.gguf --local-dir "$MODELS/wan-gguf" >/dev/null
+  $HF download city96/umt5-xxl-encoder-gguf --revision b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7 \
+    umt5-xxl-encoder-Q8_0.gguf --local-dir "$MODELS/wan-gguf" >/dev/null
+  $HF download Comfy-Org/Wan_2.2_ComfyUI_Repackaged --revision 5df3a4a3ed0628002308022198249dbbbd045d09 \
+    split_files/vae/wan2.2_vae.safetensors --local-dir "$MODELS/wan-gguf" >/dev/null ;;
 *) echo "unknown $WHAT"; exit 2;;
 esac
 echo "downloaded $WHAT"

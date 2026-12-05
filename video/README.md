@@ -22,7 +22,7 @@ cd video
 ./setup.sh ltx              # Lightricks/LTX-2 v1.6.3 (c3a7efb), uv sync --extra natten --group kernels (nvfp4 for sm_120)
 ./setup.sh sdcpp            # leejet/stable-diffusion.cpp @ 2759cb05, CUDA build for sm_120
 hf auth login               # LTX-2.5 is gated: accept its terms on Hugging Face first
-./download.sh minimax; ./download.sh pika; ./download.sh ltx; ./download.sh kvsr; ./download.sh wan; ./download.sh gguf
+./download.sh minimax; ./download.sh pika; ./download.sh ltx; ./download.sh kvsr; ./download.sh wan; ./download.sh gguf; ./download.sh wan-gguf
 echo 'export GMB_MACHINE_ID=<your host id> GMB_HOST_COUNTRY=<cc>' > /opt/gmb/machine.env
 ./runcase.sh <case>         # writes /opt/gmb/results/<case>.json (+ .mp4 of the last timed clip)
 ```
@@ -38,6 +38,8 @@ echo 'export GMB_MACHINE_ID=<your host id> GMB_HOST_COUNTRY=<cc>' > /opt/gmb/mac
 | `ltx25-fp8cast` | same, distilled BF16 transformer | ltx-pipelines `distilled`, `--quantization fp8-cast` | same |
 | `sdcpp-h3-q4km` | leejet/MiniMax-H3-GGUF @ eee1dd2 (Q4_K_M DiT + Q4_K_M Qwen3-VL-32B), Comfy-Org/MiniMax-H3 @ 4b53a35 VAEs | stable-diffusion.cpp sd-server, `--offload-to-cpu`, cfg 1 | t2va 1344×768, 124 frames, 24 fps, 50 steps, seed 42 |
 | `wan22-ti2v-5b` | Wan-AI/Wan2.2-TI2V-5B-Diffusers @ b8fff73 | Diffusers model-card example (VAE fp32, pipeline on GPU) | t2v 1280×704, 121 frames, 24 fps, 50 steps, guidance 5.0 |
+| `wan22-ti2v-5b-offload` | same | Diffusers model-card example plus `enable_model_cpu_offload()` (the on-GPU version runs out of memory on 32 GB at this size) | same |
+| `sdcpp-wan22-ti2v-5b-q8` | QuantStack/Wan2.2-TI2V-5B-GGUF @ 5743763 (Q8_0), city96/umt5-xxl-encoder-gguf @ b535255 (Q8_0), Comfy-Org/Wan_2.2_ComfyUI_Repackaged @ 5df3a4a (VAE) | stable-diffusion.cpp sd-server, all weights on GPU, euler, flow shift 5.0, cfg 5, model card's negative prompt (`prompts/wan-negative.txt`) | same |
 | `kandinsky-vsr2-x2` | kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers @ 8e0e442 | Diffusers model-card recipe (model CPU offload, flex attention, compiled repeated blocks, 2 steps) | ×2 video super-resolution, 640×352 → 1280×704, 121 frames (input: `make_vsr_input.py`) |
 
 The text prompt for every generation case is `prompts/t2va.txt`.

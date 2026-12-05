@@ -33,5 +33,10 @@ case "$C" in
       --diffusion-model $M/h3-gguf/minimax_h3_fl2va-Q4_K_M.gguf --llm $M/h3-gguf/qwen3vl_32b_minimax_h3-Q4_K_M.gguf \
       --vae $M/h3-gguf/vae/minimax_h3_video_vae_fp16.safetensors --audio-vae $M/h3-gguf/vae/minimax_h3_audio_vae_fp32.safetensors \
       --cfg-scale 1.0 --offload-to-cpu "$@" ;;
+  sdcpp-wan22-ti2v-5b-q8)
+    $PY run_sdcpp.py --case $C --warmup 1 --runs 3 --out /opt/gmb/results/$C.json --width 1280 --height 704 --frames 121 --steps 50 \
+      --cfg 5.0 --negative-file wan-negative.txt -- \
+      --diffusion-model $M/wan-gguf/Wan2.2-TI2V-5B-Q8_0.gguf --t5xxl $M/wan-gguf/umt5-xxl-encoder-Q8_0.gguf \
+      --vae $M/wan-gguf/split_files/vae/wan2.2_vae.safetensors --cfg-scale 5.0 --flow-shift 5.0 --sampling-method euler "$@" ;;
   *) echo "unknown case $C"; exit 2;;
 esac

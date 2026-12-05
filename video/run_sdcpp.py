@@ -2,7 +2,7 @@
 
 Usage:
   python run_sdcpp.py --case <name> --warmup 1 --runs 3 --out results/x.json \
-      --width 1344 --height 768 --frames 124 --steps 50 -- <sd-server model/memory flags>
+      --width 1344 --height 768 --frames 124 --steps 50 [--cfg 5 --negative-file wan-negative.txt] -- <sd-server flags>
 
 The server is started once (models stay loaded between requests, as in normal use), then one native
 POST /sdcpp/v1/vid_gen job per run is submitted and polled to completion. Timing is client wall clock from
@@ -46,10 +46,15 @@ def main():
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--cfg", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--negative-file", default=None, help="negative prompt file under prompts/ (default: none)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(own)
     with open(os.path.join(HERE, "prompts", "t2va.txt"), encoding="utf-8") as f:
         prompt = f.read().strip()
+    negative = ""
+    if args.negative_file:
+        with open(os.path.join(HERE, "prompts", args.negative_file), encoding="utf-8") as f:
+            negative = f.read().strip()
 
     out_dir = os.path.dirname(os.path.abspath(args.out))
     env = gmb_video.capture_env(os.path.join(out_dir, "env-" + args.case))
@@ -76,7 +81,7 @@ def main():
         start_peaks = sampler.stop()
         print(json.dumps({"server_ready_s": round(start_s, 2), **start_peaks}), flush=True)
 
-        body = {"prompt": prompt, "negative_prompt": "", "width": args.width, "height": args.height,
+        body = {"prompt": prompt, "negative_prompt": negative, "width": args.width, "height": args.height,
                 "seed": args.seed, "video_frames": args.frames, "fps": args.fps,
                 "sample_params": {"sample_steps": args.steps, "guidance": {"txt_cfg": args.cfg}},
                 "output_format": "avi"}
@@ -120,7 +125,8 @@ def main():
         "server_argv": server_argv,
         "request": {k: v for k, v in body.items() if k != "prompt"},
         "workload": {"width": args.width, "height": args.height, "num_frames": args.frames, "fps": args.fps,
-                     "steps": args.steps, "cfg": args.cfg, "seed": args.seed},
+                     "steps": args.steps, "cfg": args.cfg, "seed": args.seed,
+                     "negative_prompt_file": args.negative_file},
         "server_ready_s": round(start_s, 2),
         "runs": runs,
         "summary": gmb_video.summarize(runs),
