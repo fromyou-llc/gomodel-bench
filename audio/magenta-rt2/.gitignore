@@ -1,0 +1,7 @@
+.venv/
+audio.cpp/
+magenta-realtime/
+gguf/
+mrt-home/
+results/
+__pycache__/

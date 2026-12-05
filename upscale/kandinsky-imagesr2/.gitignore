@@ -1,0 +1,6 @@
+.venv/
+weights/
+results/
+outputs/
+stella-imagesr2/
+__pycache__/
