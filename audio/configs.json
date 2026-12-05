@@ -101,7 +101,8 @@
    "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
    "uv pip install --python $PY transformers==5.26.0 accelerate librosa",
    "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
-   "$TOOLS/python $GMB/prefetch.py Qwen/Qwen3-ASR-1.7B-hf bcd2b5b7f32b480ab5790554cfa8347f246a14f3 "
+   "$TOOLS/python $GMB/prefetch.py Qwen/Qwen3-ASR-1.7B-hf bcd2b5b7f32b480ab5790554cfa8347f246a14f3 ",
+   "uv pip install --python $PY jiwer==4.0.0 whisper-normalizer==1.0.1"
   ]
  },
  "rumble-2-flash": {
@@ -360,7 +361,7 @@
   "hf_revision": "a6f588691a13b6607cb09f9800556487ab7aa0fe",
   "catalog_revision": "78e5ab79e49aa9a25abe8799eff2c4d73a1c3216",
   "venv": "sglang-omni",
-  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path fishaudio/drama-3-int4 --port 8000",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path fishaudio/drama-3-int4 --port 8000 --tts_engine.factory.max_running_requests 2 --tts_engine.gpu_memory_fraction 0.66 --tts_engine.factory.max_new_tokens 768",
   "base_url": "http://127.0.0.1:8000",
   "health": "/health",
   "request": {},
