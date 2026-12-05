@@ -1,0 +1,4 @@
+/results/
+/data/LibriSpeech/
+/data/test-clean.tar.gz
+__pycache__/

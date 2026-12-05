@@ -1,0 +1,410 @@
+{
+ "libra-tts": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "libra",
+  "hf_id": "Ekam/Libra-TTS",
+  "hf_revision": "a29b9e64155bffd08966f180502ca412cb358c92",
+  "voice": "nina",
+  "engine": {
+   "id": "libra-tts-pytorch",
+   "name": "libra-tts (PyTorch CUDA)",
+   "url": "https://github.com/ekambrar100/Libra-TTS",
+   "revision": "2642632179db91866041ba1a90d0988705217a09"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY \"libra-tts[cuda] @ https://github.com/ekambrar100/Libra-TTS/archive/2642632179db91866041ba1a90d0988705217a09.zip\"",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py Ekam/Libra-TTS a29b9e64155bffd08966f180502ca412cb358c92 "
+  ]
+ },
+ "kitten-tts-2": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "kitten",
+  "hf_id": "KittenML/kitten-tts-2",
+  "hf_revision": "c93cb7c271baa51d9ae8204d5277988906f235a2",
+  "voice": "Bella",
+  "engine": {
+   "id": "kittenml-pytorch",
+   "name": "kittenml (reference PyTorch)",
+   "url": "https://pypi.org/project/kittenml/",
+   "revision": "kittenml==0.9.9"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY kittenml==0.9.9",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py KittenML/kitten-tts-2 c93cb7c271baa51d9ae8204d5277988906f235a2 --exclude 'lm/model.safetensors' 'cpp/*'"
+  ]
+ },
+ "phonon-31m-en": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "phonon",
+  "hf_id": "gradium/phonon-31m-en",
+  "hf_revision": "8f7a37c94a4c58b04c8287300c53f11d2e208eae",
+  "voice_revision": "0ee17205f254b5abc43b266c8a0f215565c352f7",
+  "engine": {
+   "id": "transformers",
+   "name": "Transformers (CUDA)",
+   "url": "https://github.com/huggingface/transformers",
+   "revision": "transformers==5.26.0"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY transformers==5.26.0 safetensors accelerate",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py gradium/phonon-31m-en 8f7a37c94a4c58b04c8287300c53f11d2e208eae ",
+   "$TOOLS/python $GMB/prefetch.py gradium/phonon-voices 0ee17205f254b5abc43b266c8a0f215565c352f7 --include 'voices/LMDIYE0Oa377Qh6Z.safetensors' '*.json'"
+  ]
+ },
+ "vieneu-tts-v3-turbo": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "vieneu",
+  "hf_id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "hf_revision": "b5daee790bf7f94da74232259b4d8388dd2b80a7",
+  "engine": {
+   "id": "vieneu-sdk-pytorch",
+   "name": "vieneu SDK (PyTorch CUDA)",
+   "url": "https://github.com/pnnbao97/VieNeu-TTS",
+   "revision": "vieneu==3.8.6"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY transformers==4.57.6 vieneu==3.8.6",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py pnnbao-ump/VieNeu-TTS-v3-Turbo b5daee790bf7f94da74232259b4d8388dd2b80a7 "
+  ]
+ },
+ "qwen3-asr-1.7b": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "hfasr",
+  "hf_id": "Qwen/Qwen3-ASR-1.7B-hf",
+  "hf_revision": "bcd2b5b7f32b480ab5790554cfa8347f246a14f3",
+  "language": "English",
+  "engine": {
+   "id": "transformers",
+   "name": "Transformers (CUDA, bf16)",
+   "url": "https://github.com/huggingface/transformers",
+   "revision": "transformers==5.26.0"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY transformers==5.26.0 accelerate librosa",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py Qwen/Qwen3-ASR-1.7B-hf bcd2b5b7f32b480ab5790554cfa8347f246a14f3 "
+  ]
+ },
+ "rumble-2-flash": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "hfasr",
+  "hf_id": "Reson8/Rumble-2-Flash",
+  "hf_revision": "95bd5f9133a2398e5e48a98c089fe48e122bde97",
+  "language": "English",
+  "venv": "qwen3-asr-1.7b",
+  "engine": {
+   "id": "transformers",
+   "name": "Transformers (CUDA)",
+   "url": "https://github.com/huggingface/transformers",
+   "revision": "transformers==5.26.0"
+  },
+  "setup": [
+   "$TOOLS/python $GMB/prefetch.py Reson8/Rumble-2-Flash 95bd5f9133a2398e5e48a98c089fe48e122bde97 "
+  ]
+ },
+ "gigaam-v4": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "gigaam",
+  "hf_id": "ai-sage/GigaAM-v4",
+  "hf_revision": "180301a192bb45bc2b2ca122e0d4aab24ffe7a96",
+  "head": "e2e",
+  "engine": {
+   "id": "transformers-remote-code",
+   "name": "Transformers remote code (CUDA, fp16 encoder)",
+   "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+   "revision": "transformers==4.57.6"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY \"transformers==4.57.6\" onnx onnxruntime hydra-core omegaconf sentencepiece tqdm",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py ai-sage/GigaAM-v4 180301a192bb45bc2b2ca122e0d4aab24ffe7a96 "
+  ]
+ },
+ "gigaam-multilingual-v2": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "gigaam",
+  "hf_id": "ai-sage/GigaAM-Multilingual-v2",
+  "hf_revision": "c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36",
+  "language": "auto",
+  "call_language": "en",
+  "head": "e2e",
+  "venv": "gigaam-v4",
+  "engine": {
+   "id": "transformers-remote-code",
+   "name": "Transformers remote code (CUDA, fp16 encoder)",
+   "url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2",
+   "revision": "transformers==4.57.6"
+  },
+  "setup": [
+   "$TOOLS/python $GMB/prefetch.py ai-sage/GigaAM-Multilingual-v2 c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36 "
+  ]
+ },
+ "voice-isolator": {
+  "modality": "music",
+  "workload_kind": "isolation",
+  "workload_id": "voice-isolation-48k-offline-demo",
+  "adapter": "isolator",
+  "hf_id": "inworld/voice-isolator",
+  "hf_revision": "9b0285b3fe8403aa8e2f1dbb2165a80a4294c970",
+  "examples_dir": "/opt/gmb/src/voice-isolator/demo/examples",
+  "engine": {
+   "id": "inworld-voice-isolation",
+   "name": "inworld-voice-isolation (PyTorch CUDA)",
+   "url": "https://github.com/inworld-ai/voice-isolator",
+   "revision": "inworld-voice-isolation==1.0.0; examples at c73b3fab81a870410cbac50d2f05f25edc4d10aa"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY inworld-voice-isolation==1.0.0",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "test -d $SRC/voice-isolator || git clone https://github.com/inworld-ai/voice-isolator $SRC/voice-isolator; git -C $SRC/voice-isolator checkout -q c73b3fab81a870410cbac50d2f05f25edc4d10aa",
+   "$TOOLS/python $GMB/prefetch.py inworld/voice-isolator 9b0285b3fe8403aa8e2f1dbb2165a80a4294c970 "
+  ]
+ },
+ "yue2-3b": {
+  "modality": "music",
+  "workload_kind": "music",
+  "workload_id": "music-song-60s-default",
+  "adapter": "yue2",
+  "hf_id": "m-a-p/YuE2-3B",
+  "hf_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "cot": "full",
+  "engine": {
+   "id": "yue2-infer",
+   "name": "yue2_infer 0.1.5 (PyTorch CUDA)",
+   "url": "https://huggingface.co/m-a-p/YuE2-3B",
+   "revision": "yue2_infer-0.1.5 wheel from the weights repo"
+  },
+  "setup": [
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "$TOOLS/python $GMB/prefetch.py m-a-p/YuE2-3B 8f24312f187763b9854adeec87e437e2b03bbff1 ",
+   "uv pip install --python $PY $(ls $HF_HUB_CACHE/models--m-a-p--YuE2-3B/snapshots/8f24312f187763b9854adeec87e437e2b03bbff1/yue2_infer-0.1.5-py3-none-any.whl)",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\""
+  ]
+ },
+ "acestep-v15-xl-turbo": {
+  "modality": "music",
+  "workload_kind": "music",
+  "workload_id": "music-song-60s-default",
+  "adapter": "acestep",
+  "hf_id": "ACE-Music/acestep-v15-xl-turbo",
+  "hf_revision": "d4a0b288b83ebb7e25a8c0b32c573c22e134e8ee",
+  "project_root": "/opt/gmb/src/ACE-Step-1.5",
+  "dit_config": "acestep-v15-xl-turbo",
+  "lm_model": "acestep-5Hz-lm-1.7B",
+  "engine": {
+   "id": "acestep-1.5",
+   "name": "ACE-Step 1.5 Python API",
+   "url": "https://github.com/ace-step/ACE-Step-1.5",
+   "revision": "ca1e85fe9430179831e6bc6be790c332190a3866"
+  },
+  "setup": [
+   "test -d $SRC/ACE-Step-1.5 || git clone https://github.com/ace-step/ACE-Step-1.5 $SRC/ACE-Step-1.5; git -C $SRC/ACE-Step-1.5 checkout -q ca1e85fe9430179831e6bc6be790c332190a3866",
+   "cd $SRC/ACE-Step-1.5 && uv pip install --python $PY -e .",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py ACE-Music/Ace-Step1.5 19671f406d603126926c1b7e2adc169acbcade22 --local-dir $SRC/ACE-Step-1.5/checkpoints",
+   "$TOOLS/python $GMB/prefetch.py ACE-Music/acestep-v15-xl-turbo d4a0b288b83ebb7e25a8c0b32c573c22e134e8ee --local-dir $SRC/ACE-Step-1.5/checkpoints/acestep-v15-xl-turbo"
+  ],
+  "main_bundle": {
+   "repo": "ACE-Music/Ace-Step1.5",
+   "revision": "19671f406d603126926c1b7e2adc169acbcade22",
+   "contains": "VAE, Qwen3-Embedding-0.6B text encoder, acestep-5Hz-lm-1.7B (default LM)"
+  }
+ },
+ "haru-4b": {
+  "modality": "tts",
+  "workload_kind": "duplex",
+  "workload_id": "duplex-s2s-133ms-frames",
+  "adapter": "haru",
+  "hf_id": "higurashi-ai/Haru-4B",
+  "hf_revision": "8d6e83bcd3701a76fc27a764965665da1df7da78",
+  "reference_wav": "/opt/gmb/audio/data/LibriSpeech/test-clean/1089/134686/1089-134686-0000.flac",
+  "engine": {
+   "id": "haru-pytorch",
+   "name": "haru (reference PyTorch)",
+   "url": "https://github.com/higurashi-ai/Haru",
+   "revision": "69442f20726c72d72c43e8ed09328dfe2aec1772"
+  },
+  "setup": [
+   "test -d $SRC/Haru || git clone https://github.com/higurashi-ai/Haru $SRC/Haru; git -C $SRC/Haru checkout -q 69442f20726c72d72c43e8ed09328dfe2aec1772",
+   "uv pip install --python $PY torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install --python $PY -e $SRC/Haru/haru",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py higurashi-ai/Haru-4B 8d6e83bcd3701a76fc27a764965665da1df7da78 "
+  ]
+ },
+ "higgs-tts-3-4b": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "speech_server",
+  "hf_id": "bosonai/higgs-tts-3-4b",
+  "hf_revision": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8",
+  "venv": "sglang-omni",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path bosonai/higgs-tts-3-4b --port 8000",
+  "base_url": "http://127.0.0.1:8000",
+  "health": "/health",
+  "request": {},
+  "engine": {
+   "id": "sglang-omni",
+   "name": "SGLang-Omni",
+   "url": "https://github.com/sgl-project/sglang-omni",
+   "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b"
+  },
+  "setup": [
+   "DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-13-0 >/dev/null",
+   "test -d $SRC/sglang-omni || git clone https://github.com/sgl-project/sglang-omni $SRC/sglang-omni; git -C $SRC/sglang-omni checkout -q ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
+   "cd $SRC/sglang-omni && uv pip install --python $PY -e .",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py bosonai/higgs-tts-3-4b 239f63fb7b02b1aa085f98d9efae5e35cc5523e8 "
+  ],
+  "server_env": {
+   "CUDA_HOME": "/usr/local/cuda-13.0",
+   "PATH": "/usr/local/cuda-13.0/bin:/opt/gmb/venvs/sglang-omni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  }
+ },
+ "zonos3-mini": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "speech_server",
+  "hf_id": "Zyphra/ZONOS3-Mini",
+  "hf_revision": "2921b8821772b0bd10a04456863d21abf9d2f283",
+  "venv": "sglang-omni",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path Zyphra/ZONOS3-Mini --port 8000",
+  "base_url": "http://127.0.0.1:8000",
+  "health": "/health",
+  "request": {},
+  "stream_extra": {
+   "response_format": "pcm"
+  },
+  "engine": {
+   "id": "sglang-omni",
+   "name": "SGLang-Omni",
+   "url": "https://github.com/sgl-project/sglang-omni",
+   "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b"
+  },
+  "setup": [
+   "test -d $SRC/sglang-omni || git clone https://github.com/sgl-project/sglang-omni $SRC/sglang-omni; git -C $SRC/sglang-omni checkout -q ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
+   "cd $SRC/sglang-omni && uv pip install --python $PY -e .",
+   "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
+   "$TOOLS/python $GMB/prefetch.py Zyphra/ZONOS3-Mini 2921b8821772b0bd10a04456863d21abf9d2f283 --exclude 'web/*' 'gguf/*'"
+  ],
+  "server_env": {
+   "CUDA_HOME": "/usr/local/cuda-13.0",
+   "PATH": "/usr/local/cuda-13.0/bin:/opt/gmb/venvs/sglang-omni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  }
+ },
+ "minimax-music3": {
+  "modality": "music",
+  "workload_kind": "music",
+  "workload_id": "music-song-60s-default",
+  "adapter": "music_server",
+  "hf_id": "MiniMaxAI/MiniMax-Music3",
+  "hf_revision": "1b525ccb685ae809f33027c51c351eeb5833cf72",
+  "venv": "sglang-omni",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path MiniMaxAI/MiniMax-Music3 --port 8000 --stage-offload-components ar,dit --minimax_music3_ar.engine.kv_cache_bytes 4294967296",
+  "base_url": "http://127.0.0.1:8000",
+  "health": "/health",
+  "request": {
+   "max_new_tokens": 1500
+  },
+  "engine": {
+   "id": "sglang-omni",
+   "name": "SGLang-Omni",
+   "url": "https://github.com/sgl-project/sglang-omni",
+   "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
+   "quant": "bf16, serial weight offload (--stage-offload-components ar,dit, mmap source, 4 GiB AR KV budget as in the publisher cookbook's 32 GiB validation)"
+  },
+  "setup": [
+   "$TOOLS/python $GMB/prefetch.py MiniMaxAI/MiniMax-Music3 1b525ccb685ae809f33027c51c351eeb5833cf72 "
+  ],
+  "server_env": {
+   "CUDA_HOME": "/usr/local/cuda-13.0",
+   "PATH": "/usr/local/cuda-13.0/bin:/opt/gmb/venvs/sglang-omni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  }
+ },
+ "drama-3-int4": {
+  "modality": "tts",
+  "workload_kind": "tts",
+  "workload_id": "tts-en-harvard20-b1",
+  "adapter": "speech_server",
+  "hf_id": "fishaudio/drama-3",
+  "weights_repo": "fishaudio/drama-3-int4",
+  "hf_revision": "a6f588691a13b6607cb09f9800556487ab7aa0fe",
+  "catalog_revision": "78e5ab79e49aa9a25abe8799eff2c4d73a1c3216",
+  "venv": "sglang-omni",
+  "server_cmd": "/opt/gmb/venvs/sglang-omni/bin/sgl-omni serve --model-path fishaudio/drama-3-int4 --port 8000",
+  "base_url": "http://127.0.0.1:8000",
+  "health": "/health",
+  "request": {},
+  "server_env": {
+   "CUDA_HOME": "/usr/local/cuda-13.0",
+   "PATH": "/usr/local/cuda-13.0/bin:/opt/gmb/venvs/sglang-omni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  },
+  "engine": {
+   "id": "sglang-omni",
+   "name": "SGLang-Omni",
+   "url": "https://github.com/sgl-project/sglang-omni",
+   "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
+   "quant": "int4 GPTQ (publisher checkpoint fishaudio/drama-3-int4)"
+  },
+  "setup": [
+   "cd $SRC/sglang-omni && uv pip install --python $PY -e \".[fishaudio]\"",
+   "$TOOLS/python $GMB/prefetch.py fishaudio/drama-3-int4 a6f588691a13b6607cb09f9800556487ab7aa0fe ",
+   "$TOOLS/python $GMB/prefetch.py fishaudio/s2-pro 1de9996b6be38b745688de084d87a5633f714e4e --include codec.pth '*.json'"
+  ]
+ },
+ "vibevoice-asr-bitnet": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "vibeasr",
+  "hf_id": "microsoft/VibeVoice-ASR-BitNet",
+  "hf_revision": "66e78021ab8f5f06133d1ab421ba4d348bda97c9",
+  "venv": "tools",
+  "device": "cpu",
+  "threads": 8,
+  "server_bin": "/opt/gmb/src/VibeASR.cpp/build/bin/asr_stream_server",
+  "vae_model": "/root/.cache/huggingface/hub/models--microsoft--VibeVoice-ASR-BitNet/snapshots/66e78021ab8f5f06133d1ab421ba4d348bda97c9/vibeasr-vae-encoder-i8_s.gguf",
+  "lm_model": "/root/.cache/huggingface/hub/models--microsoft--VibeVoice-ASR-BitNet/snapshots/66e78021ab8f5f06133d1ab421ba4d348bda97c9/vibeasr-lm-i2_s-embed-q6_k.gguf",
+  "engine": {
+   "id": "vibeasr-cpp",
+   "name": "VibeASR.cpp asr_server (CPU, 8 threads)",
+   "url": "https://github.com/microsoft/VibeASR.cpp",
+   "revision": "c4334009c88060f86cdbbd684b62662f710b6c20",
+   "quant": "Publisher GGUF: I8_S VAE encoder + I2_S LM with Q6_K embeddings"
+  },
+  "setup": [
+   "test -d $SRC/VibeASR.cpp || git clone --recursive https://github.com/microsoft/VibeASR.cpp $SRC/VibeASR.cpp; git -C $SRC/VibeASR.cpp checkout -q c4334009c88060f86cdbbd684b62662f710b6c20 && git -C $SRC/VibeASR.cpp submodule update --init --recursive -q",
+   "cd $SRC/VibeASR.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j 32 >/dev/null && ls build/bin",
+   "$TOOLS/python $GMB/prefetch.py microsoft/VibeVoice-ASR-BitNet 66e78021ab8f5f06133d1ab421ba4d348bda97c9 --include '*.gguf' '*.json' '*.md'"
+  ]
+ }
+}
