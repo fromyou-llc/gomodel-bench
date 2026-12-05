@@ -312,6 +312,7 @@
    "revision": "ae7bd3f6c1a5b0085f88ef4b2578ea639682064b"
   },
   "setup": [
+   "DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-13-0 >/dev/null",
    "test -d $SRC/sglang-omni || git clone https://github.com/sgl-project/sglang-omni $SRC/sglang-omni; git -C $SRC/sglang-omni checkout -q ae7bd3f6c1a5b0085f88ef4b2578ea639682064b",
    "cd $SRC/sglang-omni && uv pip install --python $PY -e .",
    "uv pip install --python $PY numpy soundfile \"huggingface_hub[hf_xet]\"",
@@ -344,6 +345,7 @@
    "quant": "bf16, serial weight offload (--stage-offload-components ar,dit, mmap source, 4 GiB AR KV budget as in the publisher cookbook's 32 GiB validation)"
   },
   "setup": [
+   "DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-13-0 >/dev/null",
    "$TOOLS/python $GMB/prefetch.py MiniMaxAI/MiniMax-Music3 1b525ccb685ae809f33027c51c351eeb5833cf72 "
   ],
   "server_env": {
@@ -377,6 +379,7 @@
    "quant": "int4 GPTQ (publisher checkpoint fishaudio/drama-3-int4)"
   },
   "setup": [
+   "DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-13-0 >/dev/null",
    "cd $SRC/sglang-omni && uv pip install --python $PY -e \".[fishaudio]\"",
    "$TOOLS/python $GMB/prefetch.py fishaudio/drama-3-int4 a6f588691a13b6607cb09f9800556487ab7aa0fe ",
    "$TOOLS/python $GMB/prefetch.py fishaudio/s2-pro 1de9996b6be38b745688de084d87a5633f714e4e --include codec.pth '*.json'"
