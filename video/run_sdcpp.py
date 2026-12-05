@@ -104,7 +104,10 @@ def main():
         runs = gmb_video.timed_loop(generate, sampler, args.warmup, args.runs, cuda_sync=False)
         res = keep["last"].get("result") or {}
         for k, v in res.items():
-            if isinstance(v, list) and v and isinstance(v[0], dict) and "b64_json" in v[0]:
+            if k == "b64_json" and isinstance(v, str):  # sd-server returns the encoded video as a top-level string
+                with open(os.path.splitext(args.out)[0] + "." + res.get("output_format", "avi"), "wb") as f:
+                    f.write(base64.b64decode(v))
+            elif isinstance(v, list) and v and isinstance(v[0], dict) and "b64_json" in v[0]:
                 with open(os.path.splitext(args.out)[0] + ".avi", "wb") as f:
                     f.write(base64.b64decode(v[0]["b64_json"]))
             elif isinstance(v, dict) and "data" in v:
