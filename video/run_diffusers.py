@@ -148,6 +148,7 @@ def build_pika():
     # Pika example, --text-encoder-offload: let Accelerate stream the encoder's computation layers.
     remove_hook_from_module(pika.text_encoder)
     cpu_offload(pika.text_encoder.model, execution_device=torch.device("cuda:0"))
+    pika.text_encoder.lm_head.to("cuda:0")  # applied by the encoder's forward (transformers 5.15); see build_minimax_int8
     transformer = pika.transformer
 
     def release_other_components(module, inputs):
