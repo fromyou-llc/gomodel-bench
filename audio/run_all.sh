@@ -4,7 +4,7 @@ set -uo pipefail
 GMB="$(cd "$(dirname "$0")" && pwd)"
 CONFIGS=("$@")
 if [ ${#CONFIGS[@]} -eq 0 ]; then
-  CONFIGS=(gigaam-v4 gigaam-multilingual-v2 rumble-2-flash qwen3-asr-1.7b vibevoice-asr-bitnet
+  CONFIGS=(gigaam-v4 gigaam-multilingual-v2 rumble-2-flash qwen3-asr-1.7b vibevoice-asr-bitnet whistle
            libra-tts phonon-31m-en vieneu-tts-v3-turbo kitten-tts-2 zonos3-mini higgs-tts-3-4b drama-3-int4
            voice-isolator haru-4b acestep-v15-xl-turbo yue2-3b minimax-music3)
 fi

@@ -26,7 +26,10 @@ with the Hugging Face Hub offline and records every cached repo and the commit i
 | `duplex-s2s-133ms-frames` | Full-duplex speech-to-speech: one session per run, `start()` then 450 `step()` calls of 3,200 samples at 24 kHz (133.3 ms each, 60 s), user audio = LibriSpeech test-clean utterances concatenated and resampled. 1 untimed 60-frame session, then 3 timed sessions. | **RTF**: median wall ms per `step()` / 133.3 ms. Below 1 keeps up with live audio. |
 
 `vibevoice-asr-bitnet` runs the publisher's CPU runtime (VibeASR.cpp has no GPU backend) with 8 threads; its row is a CPU
-row (no GPU memory), with the engine process's peak resident set (`VmHWM`) instead.
+row (no GPU memory), with the engine process's peak resident set (`VmHWM`) instead. `whistle` (Cactus Whistle) is a CPU
+row too: the publisher's `cactus-compute` package runs libcactus inside the benchmark process with 8 threads, so its
+`VmHWM` also counts Python and the in-memory test set. The package pins its own engine and weights revisions, and
+telemetry is switched off (`CACTUS_TELEMETRY=0`).
 
 Peak memory in every workload is the highest whole-device `memory.used` sampled every 100 ms (`nvidia-smi -lms 100`)
 during the timed part, in GiB (2^30 bytes). Server engines (SGLang-Omni) reserve a KV-cache pool up front, so their

@@ -410,5 +410,27 @@
    "cd $SRC/VibeASR.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j 32 >/dev/null && ls build/bin",
    "$TOOLS/python $GMB/prefetch.py microsoft/VibeVoice-ASR-BitNet 66e78021ab8f5f06133d1ab421ba4d348bda97c9 --include '*.gguf' '*.json' '*.md'"
   ]
+ },
+ "whistle": {
+  "modality": "stt",
+  "workload_kind": "stt",
+  "workload_id": "stt-librispeech-test-clean-first200-b1",
+  "adapter": "cactus_whistle",
+  "hf_id": "Cactus-Compute/whistle",
+  "hf_revision": "88cb00eeb8928ddbcd410b491584f938ba030b07",
+  "venv": "whistle",
+  "device": "cpu",
+  "threads": 8,
+  "engine": {
+   "id": "cactus",
+   "name": "Cactus engine (cactus-compute 4.3.1, CPU, 8 threads)",
+   "url": "https://github.com/cactus-compute/cactus",
+   "revision": "cactus-compute 4.3.1 / libcactus 4.2.2 from Cactus-Compute/cactus@7a7cdaecce37d83bea9060a1b8be81daba02c00c",
+   "quant": "Publisher whistle.cact as shipped"
+  },
+  "setup": [
+   "uv pip install --python $PY cactus-compute==4.3.1 numpy soundfile",
+   "CACTUS_TELEMETRY=0 $PY -c \"import numpy as np; from cactus.agent.whistle import Whistle; print(Whistle().transcribe(np.zeros(16000, dtype=np.float32), language='en'))\""
+  ]
  }
 }
