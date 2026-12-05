@@ -13,11 +13,11 @@ export HF_HUB_DISABLE_XET=1   # plain HTTPS downloads; the Xet path stalled mid-
 apt-get update -qq
 apt-get install -y -qq git cmake ninja-build python3-venv python3-dev build-essential libsndfile1 >/dev/null
 
-# audio.cpp (CUDA, sm_120) with the Magenta validation driver: one persistent session, sequential requests
+# audio.cpp (CUDA, built for the GPU in this box) with the Magenta validation driver: one persistent session, sequential requests
 if [ ! -d audio.cpp ]; then git clone -q https://github.com/0xShug0/audio.cpp; fi
 git -C audio.cpp checkout -q "$AUDIOCPP_COMMIT"
 cmake -S audio.cpp -B audio.cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DENGINE_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DENGINE_BUILD_MODEL_TESTS=ON \
+  -DENGINE_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native -DENGINE_BUILD_MODEL_TESTS=ON \
   -DCUDAToolkit_ROOT=/usr/local/cuda -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc >/dev/null
 cmake --build audio.cpp/build --target magenta_validation -j"$(nproc)"
 

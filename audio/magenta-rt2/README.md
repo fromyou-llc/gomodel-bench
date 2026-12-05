@@ -9,7 +9,7 @@ This follows the method on the `audio-cpp/Magenta-RealTime-2-GGUF` model card; t
 | Engine | Code | Weights |
 |---|---|---|
 | Official Python (JAX) | `github.com/magenta/magenta-realtime@694a545`, `jax[cuda13]==0.12.1`, `flax==0.12.12`, `XLA_PYTHON_CLIENT_PREALLOCATE=false`, driven by audio.cpp's `tests/magenta_realtime_2/benchmark.py` (official `embed_style` + `generate`) | `google/magenta-realtime-2@010aa0d` (`checkpoints/mrt2_base.safetensors`, `resources/`) |
-| audio.cpp F16 | `github.com/0xShug0/audio.cpp@6f2aa49`, CUDA sm_120, `magenta_validation … cuda offline` | `audio-cpp/Magenta-RealTime-2-GGUF@16ebc99` `magenta-rt2-base-f16.gguf` |
+| audio.cpp F16 | `github.com/0xShug0/audio.cpp@6f2aa49`, CUDA built for the local GPU (`native`), `magenta_validation … cuda offline` | `audio-cpp/Magenta-RealTime-2-GGUF@16ebc99` `magenta-rt2-base-f16.gguf` |
 | audio.cpp Q8_0 | same | `magenta-rt2-base-q8_0.gguf` |
 
 ## Run it

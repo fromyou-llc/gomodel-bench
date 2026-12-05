@@ -104,14 +104,18 @@ def load_engine(name: str, args):
     sys.path.insert(0, str(args.stella_repo))
     from python.stella_imagesr2 import ImageSR2Engine
     plan = Path(args.weights) / "caches" / ("plans_sm120_fast.txt" if preset == "fast" else "plans_sm120_lossless.txt")
-    eng = ImageSR2Engine(preset=preset, weights_dir=args.weights,
-                         plan_cache_path=str(plan) if plan.exists() and args.plan_cache else "")
+    # the shipped exact plan pins are RTX 5090 (sm_120) cuDNN/cuBLASLt choices; other GPUs use the engine's heuristics
+    import pynvml
+    pynvml.nvmlInit()
+    cc_major = pynvml.nvmlDeviceGetCudaComputeCapability(pynvml.nvmlDeviceGetHandleByIndex(0))[0]
+    use_plan = bool(args.plan_cache) and plan.exists() and cc_major == 12
+    eng = ImageSR2Engine(preset=preset, weights_dir=args.weights, plan_cache_path=str(plan) if use_plan else "")
 
     def run(arr: np.ndarray, scale: int) -> np.ndarray:
         out, _gpu_ms = eng.upscale_rgb(arr, scale=scale, creativity=0)
         return out
 
-    return run, {"boot": eng.boot_info(), "plan_cache": str(plan) if args.plan_cache else None}
+    return run, {"boot": eng.boot_info(), "plan_cache": str(plan) if use_plan else None, "cc_major": cc_major}
 
 
 def main():

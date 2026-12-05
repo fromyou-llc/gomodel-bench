@@ -1,0 +1,5 @@
+.venv/
+nanovllm-voxcpm/
+VoxCPM2/
+results/
+__pycache__/

@@ -18,8 +18,8 @@ Inputs are scikit-image's bundled public-domain photographs resized with Lanczos
 | Engine | Code | Weights |
 |---|---|---|
 | Official BF16 eager | `kandinsky-image-sr` 1.1.1 wheel from `kandinskylab/Kandinsky-ImageSR-2.0-GGUF@a7404c7`, PyTorch 2.14.1+cu130, `KandinskyImageSRPipeline(dtype=bfloat16)`, no compile | `kandinskylab/Kandinsky-ImageSR-2.0@124c46d` |
-| stella-imagesr2 `original` | `github.com/stella-sh/stella-imagesr2@a2f26c9`, Python ctypes API, exact plan pins `plans_sm120_lossless.txt` | `stella-sh/stella-imagesr2@a0b6b40` |
-| stella-imagesr2 `fast` | same build, `plans_sm120_fast.txt` | same |
+| stella-imagesr2 `original` | `github.com/stella-sh/stella-imagesr2@a2f26c9`, Python ctypes API, exact plan pins `plans_sm120_lossless.txt` on RTX 5090 only (the pins are sm_120 choices; other GPUs use the engine's heuristics) | `stella-sh/stella-imagesr2@a0b6b40` |
+| stella-imagesr2 `fast` | same build, `plans_sm120_fast.txt` on RTX 5090 only. The preset picks its kernels per GPU: NVFP4 on 5090, FP8 on 4090, INT8 W8A8 on 3090 | same |
 
 ## Run it
 
