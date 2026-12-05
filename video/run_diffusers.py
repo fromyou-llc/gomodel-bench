@@ -45,6 +45,17 @@ WAN_NEGATIVE = ("色调艳丽，过曝，静态，细节模糊不清，字幕，
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def pinned(repo, rev):
+    """Local snapshot directory of repo@rev when it is cached, else the hub id.
+
+    download.sh fetches only the Diffusers layout of these repos; recent huggingface_hub refuses such partial
+    snapshots when offline (IncompleteSnapshotError), so the modular pipelines are loaded from the snapshot path.
+    """
+    d = os.path.join(os.environ.get("HF_HUB_CACHE", os.path.expanduser("~/.cache/huggingface/hub")),
+                     "models--" + repo.replace("/", "--"), "snapshots", rev)
+    return (d, {}) if os.path.isdir(d) else (repo, {"revision": rev})
+
+
 def read_prompt():
     with open(os.path.join(HERE, "prompts", "t2va.txt"), encoding="utf-8") as f:
         return f.read().strip()
@@ -57,10 +68,11 @@ def build_minimax_int8():
     from transformers import Qwen3VLForConditionalGeneration
     from transformers import TorchAoConfig as TransformersTorchAoConfig
 
-    pipe = ModularPipeline.from_pretrained(MINIMAX_REPO, revision=MINIMAX_REV)
+    src, rev = pinned(MINIMAX_REPO, MINIMAX_REV)
+    pipe = ModularPipeline.from_pretrained(src, **rev)
     pipe.update_components(
         transformer=MiniMaxH3Transformer3DModel.from_pretrained(
-            MINIMAX_REPO, subfolder="transformer", revision=MINIMAX_REV, dtype=torch.bfloat16,
+            src, subfolder="transformer", **rev, dtype=torch.bfloat16,
             quantization_config=TorchAoConfig(
                 Int8WeightOnlyConfig(version=2),
                 modules_to_not_convert=[
@@ -70,7 +82,7 @@ def build_minimax_int8():
             ),
         ),
         text_encoder=Qwen3VLForConditionalGeneration.from_pretrained(
-            MINIMAX_REPO, subfolder="text_encoder", revision=MINIMAX_REV, dtype=torch.bfloat16,
+            src, subfolder="text_encoder", **rev, dtype=torch.bfloat16,
             quantization_config=TransformersTorchAoConfig(
                 Int8WeightOnlyConfig(version=2),
                 modules_to_not_convert=["model.visual", "model.language_model.embed_tokens",
@@ -78,7 +90,7 @@ def build_minimax_int8():
             ),
         ),
     )
-    pipe.load_components(workflow="t2va", dtype=torch.bfloat16, revision=MINIMAX_REV)
+    pipe.load_components(workflow="t2va", dtype=torch.bfloat16, **rev)
     pipe.transformer.requires_grad_(False)
     pipe.text_encoder.requires_grad_(False)
     offload = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), use_stream=True)
@@ -93,8 +105,9 @@ def build_minimax_bf16_offload():
     from diffusers import ModularPipeline
     from diffusers.hooks import apply_group_offloading
 
-    pipe = ModularPipeline.from_pretrained(MINIMAX_REPO, revision=MINIMAX_REV)
-    pipe.load_components(workflow="t2va", dtype=torch.bfloat16, revision=MINIMAX_REV)
+    src, rev = pinned(MINIMAX_REPO, MINIMAX_REV)
+    pipe = ModularPipeline.from_pretrained(src, **rev)
+    pipe.load_components(workflow="t2va", dtype=torch.bfloat16, **rev)
     pipe.transformer.requires_grad_(False)
     pipe.text_encoder.requires_grad_(False)
     offload = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), use_stream=True)
@@ -115,15 +128,17 @@ def build_pika():
     torch.backends.cudnn.allow_tf32 = True
     manager = ComponentsManager()
     manager.enable_auto_cpu_offload(device="cuda:0", offload_strategy=lambda hooks, *a, **k: hooks)
-    minimax = ModularPipeline.from_pretrained(MINIMAX_REPO, revision=MINIMAX_REV, workflow="t2va",
+    msrc, mrev = pinned(MINIMAX_REPO, MINIMAX_REV)
+    psrc, prev = pinned(PIKA_REPO, PIKA_REV)
+    minimax = ModularPipeline.from_pretrained(msrc, **mrev, workflow="t2va",
                                               components_manager=manager, collection="minimax-h3")
-    minimax.load_components(dtype=dtype, revision=MINIMAX_REV)
-    pika = ModularPipeline.from_pretrained(PIKA_REPO, revision=PIKA_REV, workflow="t2va",
+    minimax.load_components(dtype=dtype, **mrev)
+    pika = ModularPipeline.from_pretrained(psrc, **prev, workflow="t2va",
                                            components_manager=manager, collection="pika-h3-flex")
-    pika.load_components(names=["scheduler", "audio_scheduler"], revision=PIKA_REV)
+    pika.load_components(names=["scheduler", "audio_scheduler"], **prev)
     shared = ["text_encoder", "tokenizer", "processor", "vae", "audio_vae", "transformer"]
     pika.update_components(**{n: manager.get_one(name=n, collection="minimax-h3") for n in shared})
-    pika.load_lora_weights(PIKA_REPO, revision=PIKA_REV, weight_name="fl2va/adapter.safetensors")
+    pika.load_lora_weights(psrc, **prev, weight_name="fl2va/adapter.safetensors")
     # Pika example, --text-encoder-offload: let Accelerate stream the encoder's computation layers.
     remove_hook_from_module(pika.text_encoder)
     cpu_offload(pika.text_encoder.model, execution_device=torch.device("cuda:0"))
