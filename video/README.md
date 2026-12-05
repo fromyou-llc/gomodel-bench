@@ -36,10 +36,13 @@ echo 'export GMB_MACHINE_ID=<your host id> GMB_HOST_COUNTRY=<cc>' > /opt/gmb/mac
 | `pika-h3-flex` | Pika-Labs/Pika-H3-Flex @ ca45d99 (FL2VA adapter + schedulers) on MiniMax-H3 @ 12253298 base | Diffusers: Pika's example recipe (transformer blocks streamed, text encoder Accelerate `cpu_offload`, VAEs fp32), base loaded through the "Reusing a loaded MiniMax-H3" recipe | t2va 1344×768, 124 frames, 24 fps, 6 steps, seed 42 |
 | `ltx25-nvfp4` | Lightricks/LTX-2.5 @ 69ecadd, distilled NVFP4 transformer | ltx-pipelines `distilled`, `--quantization nvfp4-prequant` | t2av 1280×704, 121 frames, 24 fps, two-stage distilled (8 + 3 steps), seed 42 |
 | `ltx25-fp8cast` | same, distilled BF16 transformer | ltx-pipelines `distilled`, `--quantization fp8-cast` | same |
+| `ltx25-fp8cast-offload` | same | ltx-pipelines `distilled`, `--quantization fp8-cast --offload cpu` (LTX-2 README's setting for limited GPU memory) | same |
 | `sdcpp-h3-q4km` | leejet/MiniMax-H3-GGUF @ eee1dd2 (Q4_K_M DiT + Q4_K_M Qwen3-VL-32B), Comfy-Org/MiniMax-H3 @ 4b53a35 VAEs | stable-diffusion.cpp sd-server, `--offload-to-cpu`, cfg 1 | t2va 1344×768, 124 frames, 24 fps, 50 steps, seed 42 |
 | `wan22-ti2v-5b` | Wan-AI/Wan2.2-TI2V-5B-Diffusers @ b8fff73 | Diffusers model-card example (VAE fp32, pipeline on GPU) | t2v 1280×704, 121 frames, 24 fps, 50 steps, guidance 5.0 |
 | `wan22-ti2v-5b-offload` | same | Diffusers model-card example plus `enable_model_cpu_offload()` (the on-GPU version runs out of memory on 32 GB at this size) | same |
+| `wan22-ti2v-5b-offload-vaetiling` | same | as `wan22-ti2v-5b-offload` plus `pipe.vae.enable_tiling()` (for 24 GB cards) | same |
 | `sdcpp-wan22-ti2v-5b-q8` | QuantStack/Wan2.2-TI2V-5B-GGUF @ 5743763 (Q8_0), city96/umt5-xxl-encoder-gguf @ b535255 (Q8_0), Comfy-Org/Wan_2.2_ComfyUI_Repackaged @ 5df3a4a (VAE) | stable-diffusion.cpp sd-server, all weights on GPU, euler, flow shift 5.0, cfg 5, model card's negative prompt (`prompts/wan-negative.txt`) | same |
+| `sdcpp-wan22-ti2v-5b-q8-vaetiling` | same | as `sdcpp-wan22-ti2v-5b-q8` plus `--vae-tiling` (for 24 GB cards) | same |
 | `kandinsky-vsr2-x2` | kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers @ 8e0e442 | Diffusers model-card recipe (model CPU offload, flex attention, compiled repeated blocks, 2 steps) | ×2 video super-resolution, 640×352 → 1280×704, 121 frames (input: `make_vsr_input.py`) |
 
 The text prompt for every generation case is `prompts/t2va.txt`.

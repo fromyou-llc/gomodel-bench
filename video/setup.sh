@@ -11,6 +11,8 @@ DIFFUSERS_COMMIT=f982295e2833b737f19b48de06cf1311aafb7462
 LTX_TAG=v1.6.3                      # Lightricks/LTX-2, commit c3a7efb18256cba2d76cc32f5b47811d7c9ad642
 SDCPP_COMMIT=${SDCPP_COMMIT:-2759cb05c1ece1408506bcced0f094af9e823e10}
 TORCH_INDEX=https://download.pytorch.org/whl/cu132
+# GPU arch to build native code for (e.g. 120 = RTX 5090, 89 = RTX 4090, 86 = RTX 3090); default: the first local GPU.
+CUDA_ARCH=${CUDA_ARCH:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d .)}
 
 mkdir -p "$PREFIX"
 if ! command -v uv >/dev/null; then curl -LsSf https://astral.sh/uv/install.sh | sh; fi
@@ -33,15 +35,19 @@ diffusers)
 ltx)
   [ -d "$PREFIX/LTX-2" ] || git clone -q https://github.com/Lightricks/LTX-2.git "$PREFIX/LTX-2"
   cd "$PREFIX/LTX-2" && git checkout -q "$LTX_TAG"
-  # natten extra = fastest diffusion-VAE backend; kernels group = nvfp4_cpp (needs nvcc, built for sm_120 here).
-  TORCH_CUDA_ARCH_LIST=12.0 uv sync -q --extra natten --group kernels
+  # natten extra = fastest diffusion-VAE backend; kernels group = nvfp4_cpp (NVFP4 needs Blackwell, sm_100+; built only there).
+  if [ "$CUDA_ARCH" -ge 100 ]; then
+    TORCH_CUDA_ARCH_LIST="${CUDA_ARCH:0:-1}.${CUDA_ARCH: -1}" uv sync -q --extra natten --group kernels
+  else
+    uv sync -q --extra natten
+  fi
   uv pip install -q --python "$PREFIX/LTX-2/.venv/bin/python" nvidia-ml-py psutil
   echo "ltx env: $PREFIX/LTX-2/.venv (commit $(git rev-parse HEAD))"
   ;;
 sdcpp)
   [ -d "$PREFIX/stable-diffusion.cpp" ] || git clone -q --recursive https://github.com/leejet/stable-diffusion.cpp "$PREFIX/stable-diffusion.cpp"
   cd "$PREFIX/stable-diffusion.cpp" && git checkout -q "$SDCPP_COMMIT" && git submodule update -q --init --recursive
-  cmake -S . -B build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_BUILD_TYPE=Release >/dev/null
+  cmake -S . -B build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="$CUDA_ARCH" -DCMAKE_BUILD_TYPE=Release >/dev/null
   cmake --build build -j"$(nproc)" --config Release >/dev/null
   echo "sd.cpp: $PREFIX/stable-diffusion.cpp/build/bin/sd-cli"
   ;;

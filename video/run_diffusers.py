@@ -10,7 +10,8 @@ Cases follow the publisher's documented recipe for a 24-32 GB card, unchanged:
                           blocks streamed, text encoder Accelerate cpu_offload, VAEs fp32), base components loaded from
                           MiniMaxAI/MiniMax-H3 as in the Diffusers "Reusing a loaded MiniMax-H3" recipe.
   wan22-ti2v-5b(-offload) Wan2.2 TI2V-5B t2v, model-card example (VAE fp32, bf16 pipeline on GPU; -offload adds
-                          enable_model_cpu_offload), 50 steps, guidance 5.0, card's negative prompt.
+                          enable_model_cpu_offload; -offload-vaetiling also vae.enable_tiling()), 50 steps, guidance 5.0,
+                          card's negative prompt.
   kandinsky-vsr2-x2       Kandinsky 6.0 VSR 2.0 distilled (2 steps), model-card recipe (model CPU offload, flex attention,
                           compiled repeated blocks), x2 on a fixed 121-frame 640x352 clip.
 
@@ -175,7 +176,7 @@ def build_kvsr():
     return pipe
 
 
-def build_wan(offload):
+def build_wan(offload, vae_tiling=False):
     from diffusers import AutoencoderKLWan, WanPipeline
 
     vae = AutoencoderKLWan.from_pretrained(WAN_REPO, subfolder="vae", revision=WAN_REV, torch_dtype=torch.float32)
@@ -184,12 +185,15 @@ def build_wan(offload):
         pipe.enable_model_cpu_offload()
     else:
         pipe.to("cuda")
+    if vae_tiling:  # Diffusers' AutoencoderKLWan spatial tiling, the usual switch for 24 GB cards at 720p
+        pipe.vae.enable_tiling()
     return pipe
 
 
 CASES = {
     "wan22-ti2v-5b": dict(build=lambda: build_wan(False), kind="wan", steps=50),
     "wan22-ti2v-5b-offload": dict(build=lambda: build_wan(True), kind="wan", steps=50),
+    "wan22-ti2v-5b-offload-vaetiling": dict(build=lambda: build_wan(True, vae_tiling=True), kind="wan", steps=50),
     "minimax-h3-int8": dict(build=build_minimax_int8, kind="t2va", steps=50),
     "minimax-h3-bf16-offload": dict(build=build_minimax_bf16_offload, kind="t2va", steps=50),
     "pika-h3-flex": dict(build=build_pika, kind="t2va", steps=6),
