@@ -1,0 +1,27 @@
+{
+  "id": "gmb8v1",
+  "about": "gomodel-bench public image prompt set v1: 8 full-scene English captions (no prompt expansion is applied by any runner), fixed seeds. Warm-up uses prompts 0 and 1 with seeds 9000/9001; timed runs use every prompt once with its seed.",
+  "prompts": [
+    {"seed": 1001, "text": "A photorealistic close-up portrait of an elderly fisherman with a weathered face and a short white beard, wearing a dark green knitted cap, standing on a wooden pier at dawn. Soft golden side light from the left, shallow depth of field, a blurred harbour with small boats behind him, light mist over the water, 85 mm lens, natural skin texture."},
+    {"seed": 1002, "text": "A cozy independent bookshop interior at night, warm tungsten lamps over tall wooden shelves packed with books, a ginger cat asleep on a stack of hardcovers beside the till, rain streaking the large front window, reflections of a neon street sign on the wet glass, wide-angle view from the doorway, rich warm and teal colours."},
+    {"seed": 1003, "text": "A minimalist poster for a jazz festival: a cream background, a large stylised saxophone drawn in a single continuous black line, three overlapping translucent circles in mustard yellow, burnt orange and teal behind it, and bold sans-serif text at the bottom that reads \"BLUE HOUR JAZZ 2026\" with smaller text below it reading \"June 12-14\"."},
+    {"seed": 1004, "text": "An aerial photograph of a winding turquoise river cutting through a dense autumn forest, trees in red, orange and yellow, a narrow gravel road crossing the river on a small stone bridge, low morning sun casting long shadows, slight haze in the distance, high detail, drone shot looking straight down at a slight angle."},
+    {"seed": 1005, "text": "A studio product photo of a matte black ceramic coffee mug on a light oak table, steam rising from the coffee, a folded linen napkin and three roasted coffee beans beside it, soft diffused window light from the right, clean beige wall background, subtle shadows, commercial catalogue style, sharp focus on the mug."},
+    {"seed": 1006, "text": "A detailed digital illustration of a small red fox wearing a yellow raincoat and holding a paper lantern, walking along a mossy forest path at dusk, fireflies glowing among ferns, giant mushrooms on both sides, soft painterly brushwork, warm lantern light against cool blue shadows, storybook style."},
+    {"seed": 1007, "text": "A bustling street food market in a Southeast Asian city at night, vendors cooking noodles over flaming woks, plumes of steam, strings of bare light bulbs overhead, colourful plastic stools, handwritten menu boards, crowds of people in motion blur, shot at eye level with a 35 mm lens, vivid colours and deep shadows."},
+    {"seed": 1008, "text": "A modern Scandinavian living room with a large window overlooking snowy pine trees, a light grey sofa with knitted blankets, a round walnut coffee table holding a ceramic vase of dried flowers, pale wooden floor, a fireplace with a low fire, soft overcast daylight, architectural interior photography, straight vertical lines."}
+  ],
+  "edit": {
+    "about": "Edit workload: one fixed 1024x1024 source image (input/edit_source_1024.png, made by input/make_edit_source.py from a pinned public photo) and 8 plain edit instructions, used as written.",
+    "instructions": [
+      "Change the colour of the cat to pure black.",
+      "Make it a snowy winter scene, with snow on the ground.",
+      "Add a red knitted scarf around the cat's neck.",
+      "Turn the photo into a watercolour painting.",
+      "Replace the background with a sunny beach.",
+      "Make the scene look like it is lit by a warm sunset.",
+      "Remove the cat and fill in the background naturally.",
+      "Add a small wooden sign in the foreground that reads \"HELLO\"."
+    ]
+  }
+}
