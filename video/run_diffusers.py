@@ -2,7 +2,7 @@
 
 Cases follow the publisher's documented recipe for a 24-32 GB card, unchanged:
   minimax-h3-int8         MiniMax-H3 t2va, Diffusers "consumer card" recipe (minus its low_cpu_mem_usage=False, which
-                          this Diffusers commit rejects together with quantization): torchao int8 weight-only transformer
+                          this Diffusers commit rejects together with quantization; lm_head on the GPU, see below): torchao int8 weight-only transformer
                           and text encoder, transformer blocks streamed from CPU (group offload), VAEs on GPU.
   minimax-h3-bf16-offload MiniMax-H3 t2va in BF16: same streaming (transformer block-level, text encoder leaf-level
                           group offload) without quantization.
@@ -96,6 +96,9 @@ def build_minimax_int8():
     offload = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), use_stream=True)
     pipe.transformer.enable_group_offload(offload_type="block_level", num_blocks_per_group=1, **offload)
     apply_group_offloading(pipe.text_encoder.model, offload_type="leaf_level", **offload)
+    # The docs recipe offloads only text_encoder.model; Qwen3VLForConditionalGeneration.forward (transformers 5.15)
+    # still applies lm_head to the last position, so the 1.5 GB head is placed on the GPU instead of left on the CPU.
+    pipe.text_encoder.lm_head.to("cuda")
     pipe.vae.to("cuda")
     pipe.audio_vae.to("cuda")
     return pipe
@@ -113,6 +116,9 @@ def build_minimax_bf16_offload():
     offload = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), use_stream=True)
     pipe.transformer.enable_group_offload(offload_type="block_level", num_blocks_per_group=1, **offload)
     apply_group_offloading(pipe.text_encoder.model, offload_type="leaf_level", **offload)
+    # The docs recipe offloads only text_encoder.model; Qwen3VLForConditionalGeneration.forward (transformers 5.15)
+    # still applies lm_head to the last position, so the 1.5 GB head is placed on the GPU instead of left on the CPU.
+    pipe.text_encoder.lm_head.to("cuda")
     pipe.vae.to("cuda")
     pipe.audio_vae.to("cuda")
     return pipe
