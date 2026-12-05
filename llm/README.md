@@ -39,6 +39,10 @@ It is Python standard library only. Every engine, weights file and prompt is pin
   - Qwen3.8-Flash-Next (smallest GGUF 66.4 GB), DeepSeek-V4.1-Flash-1017 (smallest GGUF 233 GB) and Ergo (smallest GGUF 368 GB) don't fit one 32 GB card in any published quant.
 - Quality isn't measured here: we didn't run one eval suite identically across engines, so the rows carry speed and memory only.
 
+## 24 GB cards (RTX 4090, RTX 3090)
+
+The same configs run unchanged on 24 GB cards when they fit. For the ones that come close to or go over 24 GB at `-c 32768`, `configs.json` has `.ctx20480` variants: the same weights with `-c 20480`, which still gives each of the 16 slots 1280 tokens, enough for the 1024 + 256 workload. Some AWQ vLLM configs also have `.gmu095` variants (`--gpu-memory-utilization 0.95`). These are the settings people use to fit these models on 24 GB cards, and the config id says which one ran. NVFP4 checkpoints need Blackwell tensor cores in vLLM. FP8 needs Ada or newer, so it can't run on a 3090.
+
 ## Run one row
 
 On a rented single RTX 5090 (we used Vast.ai) with the image `vllm/vllm-openai:nightly-f8d35134050854e7f3fabae9d16a070d98132e05`, about 400 GB of disk:

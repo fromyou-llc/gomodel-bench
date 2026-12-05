@@ -2089,6 +2089,399 @@
     "off"
    ],
    "phase": 5
+  },
+  {
+   "id": "qwen4-35b-a3b.llamacpp.ggml-org-q4_k_m.ctx20480",
+   "model": "Qwen/Qwen4-35B-A3B",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "revision": "d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e",
+    "files": [
+     "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+     "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+     "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf"
+    ]
+   },
+   "quant": "Q4_K_M",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "qwen3.6-35b-a3b.llamacpp.unsloth-mxfp4_moe.ctx20480",
+   "model": "Qwen/Qwen3.6-35B-A3B",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "files": [
+     "Qwen3.6-35B-A3B-MXFP4_MOE.gguf"
+    ]
+   },
+   "quant": "MXFP4_MOE",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "qwen3.6-35b-a3b.llamacpp.unsloth-ud-q4_k_m.ctx20480",
+   "model": "Qwen/Qwen3.6-35B-A3B",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "files": [
+     "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
+    ]
+   },
+   "quant": "UD-Q4_K_M",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "kat-coder-v2.5-dev.llamacpp.bartowski-q4_k_m.ctx20480",
+   "model": "Kwaipilot/KAT-Coder-V2.5-Dev",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "bartowski/Kwaipilot_KAT-Coder-V2.5-Dev-GGUF",
+    "revision": "d8f684f08d2950ea9d2db6a35ef7dada0707858b",
+    "files": [
+     "Kwaipilot_KAT-Coder-V2.5-Dev-Q4_K_M.gguf"
+    ]
+   },
+   "quant": "Q4_K_M",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "flint-v1.1.llamacpp.ggml-org-q4_k_m.ctx20480",
+   "model": "RecursiveSI/flint-v1.1",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "ggml-org/Flint-v1.1-GGUF",
+    "revision": "1b02bc87634fcb7d93250afdd9f4303f7aa118c8",
+    "files": [
+     "Flint-v1.1-Q4_K_M.gguf"
+    ]
+   },
+   "quant": "Q4_K_M",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "flint-v1.1.llamacpp.ggml-org-nvfp4.ctx20480",
+   "model": "RecursiveSI/flint-v1.1",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "ggml-org/Flint-v1.1-GGUF",
+    "revision": "1b02bc87634fcb7d93250afdd9f4303f7aa118c8",
+    "files": [
+     "Flint-v1.1-NVFP4.gguf"
+    ]
+   },
+   "quant": "NVFP4 (GGUF)",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "nemotron-3.5-bolt-74b-a9b-24gb.llamacpp.official-2bit.ctx20480",
+   "model": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+   "engine": {
+    "id": "llama.cpp-b13007-cuda13.5",
+    "kind": "llama.cpp",
+    "name": "llama.cpp",
+    "version": "b13007",
+    "commit": "8f50b1db9a53059029f35bb6ae0084c01cee7b0b",
+    "github_url": "https://github.com/ggml-org/llama.cpp",
+    "archives": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "20443c109e2a6e966c44e4ee0b364fd2a163b6f57b5d4bec1251ea0bb2c1ddd4"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13007/cudart-llama-b13007-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "b157b80db86305720d3fe476aa610a0d131576ef608cc1e6cf53a40a6f968430"
+     }
+    ]
+   },
+   "weights": {
+    "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+    "revision": "e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246",
+    "files": [
+     "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf"
+    ]
+   },
+   "quant": "native 2-bit (official GGUF)",
+   "engine_args": [
+    "-ngl",
+    "999",
+    "-fa",
+    "on",
+    "-np",
+    "16",
+    "-c",
+    "20480",
+    "--fit",
+    "off"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "qwen3.8-27b.vllm.cyankiwi-awq-int4.gmu095",
+   "model": "Qwen/Qwen3.8-27B",
+   "engine": {
+    "id": "vllm-nightly-f8d3513",
+    "kind": "vllm",
+    "name": "vLLM",
+    "version": "nightly f8d35134050854e7f3fabae9d16a070d98132e05",
+    "commit": "f8d35134050854e7f3fabae9d16a070d98132e05",
+    "github_url": "https://github.com/vllm-project/vllm",
+    "docker_image": "vllm/vllm-openai:nightly-f8d35134050854e7f3fabae9d16a070d98132e05",
+    "docker_digest": "sha256:09d9f53e02bfa19a8148f4e136f4e7259d03daedef860bbaaddea25bd7e2b099",
+    "pip_version": "0.35.0rc1.dev290+gf8d351340"
+   },
+   "weights": {
+    "repo": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+    "revision": "e3a700906e6a73ba4290b1873dc2ba8198527ab5",
+    "files": null
+   },
+   "quant": "AWQ INT4 (compressed-tensors)",
+   "engine_args": [
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--max-num-seqs",
+    "16"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "minicpm-v-4.7-35b-a3b.vllm.official-awq.gmu095",
+   "model": "openbmb/MiniCPM-V-4.7-35B-A3B",
+   "engine": {
+    "id": "vllm-nightly-f8d3513",
+    "kind": "vllm",
+    "name": "vLLM",
+    "version": "nightly f8d35134050854e7f3fabae9d16a070d98132e05",
+    "commit": "f8d35134050854e7f3fabae9d16a070d98132e05",
+    "github_url": "https://github.com/vllm-project/vllm",
+    "docker_image": "vllm/vllm-openai:nightly-f8d35134050854e7f3fabae9d16a070d98132e05",
+    "docker_digest": "sha256:09d9f53e02bfa19a8148f4e136f4e7259d03daedef860bbaaddea25bd7e2b099",
+    "pip_version": "0.35.0rc1.dev290+gf8d351340"
+   },
+   "weights": {
+    "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-AWQ",
+    "revision": "e83f81c27e20d01d79cebd37f7c1b38afa86aad3",
+    "files": null
+   },
+   "quant": "AWQ INT4 (official)",
+   "engine_args": [
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--max-num-seqs",
+    "16"
+   ],
+   "phase": 6
+  },
+  {
+   "id": "kat-coder-v2.5-dev.vllm.cyankiwi-awq-int4.gmu095",
+   "model": "Kwaipilot/KAT-Coder-V2.5-Dev",
+   "engine": {
+    "id": "vllm-nightly-f8d3513",
+    "kind": "vllm",
+    "name": "vLLM",
+    "version": "nightly f8d35134050854e7f3fabae9d16a070d98132e05",
+    "commit": "f8d35134050854e7f3fabae9d16a070d98132e05",
+    "github_url": "https://github.com/vllm-project/vllm",
+    "docker_image": "vllm/vllm-openai:nightly-f8d35134050854e7f3fabae9d16a070d98132e05",
+    "docker_digest": "sha256:09d9f53e02bfa19a8148f4e136f4e7259d03daedef860bbaaddea25bd7e2b099",
+    "pip_version": "0.35.0rc1.dev290+gf8d351340"
+   },
+   "weights": {
+    "repo": "cyankiwi/KAT-Coder-V2.5-Dev-AWQ-INT4",
+    "revision": "55cef861efbe2d87f0e72d514423fe8de995a0ec",
+    "files": null
+   },
+   "quant": "AWQ INT4 (compressed-tensors)",
+   "engine_args": [
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--max-num-seqs",
+    "16"
+   ],
+   "phase": 6
   }
  ]
 }
